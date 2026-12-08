@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MyAfricell · Reward Confirmed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --af-purple:#A01775;
+    --af-purple-dark:#7C0F5B;
+    --af-navy:#251E47;
+    --af-orange:#FF6600;
+    --af-amber:#FF9900;
+    --af-grad:linear-gradient(135deg,#A01775,#FF6600);
+    --af-grad-hero:linear-gradient(160deg,#A01775 0%,#7C0F5B 100%);
+    --af-white:#FFFFFF;
+    --af-text:#1C1C1C;
+    --af-muted:#6B6B6B;
+    --af-border:#E4E4E4;
+    --af-soft:#F7F7F7;
+    --af-page:#EFEFEF;
+    --af-green:#0E7A4A;
+    --af-green-soft:#E8F5EE;
+    --radius:14px;
+    --radius-sm:9px;
+    --shadow-card:0 6px 28px rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--af-page);
+    color:var(--af-text);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+  }
+
+  /* ══ Navbar ══ */
+  .navbar{
+    background:var(--af-purple);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 16px;
+    height:58px;
+    position:relative;
+    flex-shrink:0;
+    box-shadow:0 2px 12px rgba(160,23,117,0.25);
+  }
+  .hp-logo-sm{display:flex;align-items:center;gap:8px}
+  .hp-logo-sm img{
+    width:32px;height:auto;max-height:32px;object-fit:contain;
+    background:#fff;padding:2px 4px;border-radius:6px;flex-shrink:0;
+  }
+  .hp-logo-sm .brand{font-size:1.18rem;font-weight:800;letter-spacing:-.02em}
+  .hp-logo-sm .brand .my{color:#fff;font-weight:600;font-size:.95rem}
+  .hp-logo-sm .brand .africell{color:#fff}
+
+  /* ══ Main ══ */
+  .main-center{
+    flex:1;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  .card{
+    width:100%;
+    max-width:480px;
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-card);
+    padding:40px 30px;
+    border:1px solid rgba(0,0,0,.03);
+    text-align:center;
+    animation:fadeIn .35s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ══ Success Icon ══ */
+  .success-icon{
+    width:90px;height:90px;border-radius:50%;
+    background:var(--af-grad);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;
+    font-size:2.6rem;color:#fff;
+    box-shadow:0 10px 30px rgba(160,23,117,.45);
+    animation:pop .5s ease;
+  }
+  @keyframes pop{
+    0%{transform:scale(.6);opacity:0}
+    60%{transform:scale(1.08)}
+    100%{transform:scale(1);opacity:1}
+  }
+
+  .title{
+    font-size:1.4rem;font-weight:800;
+    color:var(--af-purple);margin-bottom:14px;
+  }
+  .msg{
+    font-size:.95rem;color:var(--af-muted);
+    line-height:1.7;font-weight:500;margin-bottom:24px;
+    padding:0 4px;
+  }
+  .msg strong{color:var(--af-text);font-weight:700}
+
+  /* ══ Amount Box ══ */
+  .amount-box{
+    background:linear-gradient(135deg,#FDF2F9,#F8DCEF);
+    border:1.5px dashed var(--af-purple);
+    border-radius:12px;padding:20px;margin-bottom:24px;
+  }
+  .amount-label{
+    font-size:.72rem;font-weight:700;color:var(--af-muted);
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;
+  }
+  .amount{
+    font-size:2rem;font-weight:800;
+    color:var(--af-purple);letter-spacing:-.02em;
+  }
+
+  /* ══ Details ══ */
+  .details{
+    background:#F9F9F9;
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:24px;
+    text-align:left;
+  }
+  .detail-row{
+    display:flex;justify-content:space-between;
+    font-size:.85rem;padding:6px 0;
+    border-bottom:1px solid #EEE;
+  }
+  .detail-row:last-child{border-bottom:none}
+  .detail-label{color:var(--af-muted);font-weight:500}
+  .detail-value{color:var(--af-text);font-weight:700}
+  .detail-value.ok{color:var(--af-green)}
+
+  /* ══ Button ══ */
+  .btn-grad{
+    display:inline-block;
+    background:var(--af-grad);color:#fff;border:none;
+    border-radius:9px;padding:14px 32px;
+    font-size:.9rem;font-weight:700;letter-spacing:.06em;
+    cursor:pointer;text-decoration:none;
+    font-family:'Inter',sans-serif;
+    box-shadow:0 6px 18px rgba(160,23,117,.3);
+    transition:transform .15s,box-shadow .2s;
+  }
+  .btn-grad:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(160,23,117,.38)}
+
+  /* ══ Footer ══ */
+  .pg-footer{
+    margin-top:auto;padding:16px;text-align:center;
+    font-size:.78rem;color:var(--af-muted);
+    background:#fff;border-top:1px solid #eee;
+    flex-shrink:0;font-weight:500;
+  }
+
+  /* ══ Confetti ══ */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    opacity: 0;
+    animation: confetti-fall linear forwards;
+    z-index: 999;
+    pointer-events: none;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ══ Responsive ══ */
+  @media(max-width:500px){
+    .card{padding:30px 20px}
+    .title{font-size:1.2rem}
+    .msg{font-size:.88rem}
+    .amount{font-size:1.7rem}
+    .success-icon{width:78px;height:78px;font-size:2.2rem}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ══ Navbar ══ -->
+  <div class="navbar">
+    <div class="hp-logo-sm">
+      <img
+        src="https://vectorseek.com/wp-content/uploads/2024/05/Africell-Logo-Vector.svg-.png"
+        alt="MyAfricell"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none'"
+      >
+      <div class="brand"><span class="my">My</span><span class="africell">Africell</span></div>
+    </div>
+  </div>
+
+  <!-- ══ Main ══ -->
+  <div class="main-center">
+    <div class="card">
+
+      <div class="success-icon">✓</div>
+
+      <h1 class="title" id="t-title">Reward Confirmed!</h1>
+
+      <p class="msg" id="t-msg">
+        Your reward has been verified and will be credited to your MyAfricell account shortly.
+      </p>
+
+      <div class="amount-box">
+        <div class="amount-label" id="t-amount-label">Reward Amount</div>
+        <div class="amount" id="t-amount">NLe 0</div>
+      </div>
+
+      <div class="details">
+        <div class="detail-row">
+          <span class="detail-label" id="t-lbl-status">Status</span>
+          <span class="detail-value ok" id="t-val-status">Confirmed</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label" id="t-lbl-phone">Phone Number</span>
+          <span class="detail-value" id="t-val-phone">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label" id="t-lbl-time">Time</span>
+          <span class="detail-value" id="t-val-time">—</span>
+        </div>
+      </div>
+
+      <a href="https://www.africell.sl/" class="btn-grad" id="t-btn">GO TO MYAFRICELL</a>
+
+    </div>
+  </div>
+
+  <div class="pg-footer" id="t-footer">© 2026 MyAfricell Sierra Leone</div>
+
+<script>
+  /* ══════════════════════════════════════════════════════════
+     TRANSLATIONS (English)
+     ══════════════════════════════════════════════════════════ */
+  const T = {
+    title: 'Reward Confirmed!',
+    msg: 'Your reward has been verified and will be credited to your MyAfricell account shortly.',
+    amountLabel: 'Reward Amount',
+    lblStatus: 'Status',
+    valStatus: 'Confirmed',
+    lblPhone: 'Phone Number',
+    lblTime: 'Time',
+    btn: 'GO TO MYAFRICELL',
+    footer: '© 2026 MyAfricell Sierra Leone'
+  };
+
+  /* ══════════════════════════════════════════════════════════
+     LOAD SESSION DATA
+     ══════════════════════════════════════════════════════════ */
+  const phone = sessionStorage.getItem('af_phone') || '';
+  const amount = sessionStorage.getItem('af_amount') || '';
+
+  /* ══════════════════════════════════════════════════════════
+     FORMAT PHONE
+     ══════════════════════════════════════════════════════════ */
+  function formatPhone(raw) {
+    if (!raw) return '—';
+    let digits = String(raw).replace(/\D/g, '');
+    if (digits.startsWith('232')) digits = digits.slice(3);
+    if (digits.startsWith('0')) digits = digits.slice(1);
+    const d = digits.padEnd(8, '•');
+    return '+232 ' + d.slice(0, 2) + ' ' + d.slice(2, 5) + ' ' + d.slice(5, 8);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     INIT
+     ══════════════════════════════════════════════════════════ */
+  window.addEventListener('DOMContentLoaded', () => {
+    document.title = 'MyAfricell · Reward Confirmed';
+    document.getElementById('t-title').textContent = T.title;
+    document.getElementById('t-msg').textContent = T.msg;
+    document.getElementById('t-amount-label').textContent = T.amountLabel;
+    document.getElementById('t-lbl-status').textContent = T.lblStatus;
+    document.getElementById('t-val-status').textContent = T.valStatus;
+    document.getElementById('t-lbl-phone').textContent = T.lblPhone;
+    document.getElementById('t-lbl-time').textContent = T.lblTime;
+    document.getElementById('t-btn').textContent = T.btn;
+    document.getElementById('t-footer').textContent = T.footer;
+
+    /* Amount */
+    if (amount) {
+      const n = parseInt(amount);
+      document.getElementById('t-amount').textContent = 'NLe ' + n.toLocaleString('en-US');
+    }
+
+    /* Phone */
+    document.getElementById('t-val-phone').textContent = formatPhone(phone);
+
+    /* Time */
+    const now = new Date();
+    try {
+      document.getElementById('t-val-time').textContent = now.toLocaleString('en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    } catch(e) {
+      document.getElementById('t-val-time').textContent = now.toLocaleString();
+    }
+
+    /* Clear session (optional — keep if you want to prevent replay) */
+    /* sessionStorage.removeItem('af_session'); */
+    /* sessionStorage.removeItem('af_phone'); */
+    /* sessionStorage.removeItem('af_amount'); */
+
+    /* Confetti burst */
+    startConfetti();
+  });
+
+  /* ══════════════════════════════════════════════════════════
+     CONFETTI — purple, orange, white
+     ══════════════════════════════════════════════════════════ */
+  const confettiColors = ['#A01775', '#FF6600', '#FFFFFF', '#FF9900', '#7C0F5B'];
+
+  function createConfetti() {
+    const piece = document.createElement('div');
+    piece.classList.add('confetti-piece');
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    piece.style.width = (Math.random() * 8 + 6) + 'px';
+    piece.style.height = (Math.random() * 8 + 6) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 5000);
+  }
+
+  function startConfetti() {
+    for (let i = 0; i < 25; i++) setTimeout(createConfetti, i * 80);
+    setInterval(createConfetti, 350);
+  }
+</script>
+</body>
+</html>
