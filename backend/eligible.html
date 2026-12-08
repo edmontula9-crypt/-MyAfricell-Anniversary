@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyAfricell · Congratulations</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #0a0a0a;
+    overflow-x: hidden;
+  }
+
+  .ann-root {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0010 0%, #2d0018 40%, #1a050e 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* Blobs — Africell purple + orange */
+  .ann-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .ann-blob-1 {
+    width: 400px; height: 400px;
+    background: #A01775;
+    top: -100px; left: -100px;
+    animation: float 8s ease-in-out infinite;
+  }
+  .ann-blob-2 {
+    width: 350px; height: 350px;
+    background: #FF6600;
+    bottom: -80px; right: -80px;
+    animation: float 10s ease-in-out infinite reverse;
+    opacity: 0.35;
+  }
+  .ann-blob-3 {
+    width: 300px; height: 300px;
+    background: #A01775;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float 12s ease-in-out infinite;
+    opacity: 0.2;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.1); }
+  }
+
+  .ann-confetti-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .ann-inner {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  /* Logo bar */
+  .ann-logo-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+  }
+
+  .ann-logo {
+    height: 32px;
+    width: auto;
+  }
+
+  .ann-logo-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .ann-badge {
+    color: #FF6600;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* Hero */
+  .ann-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ann-success-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0E7A4A, #0A5C37);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 0 40px rgba(14, 122, 74, 0.6);
+    animation: pulse-success 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-success {
+    0%, 100% { box-shadow: 0 0 40px rgba(14, 122, 74, 0.6); }
+    50% { box-shadow: 0 0 60px rgba(14, 122, 74, 0.9); }
+  }
+
+  .ann-hero-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .ann-gold {
+    background: linear-gradient(90deg, #FF6600, #FF9900, #FF6600);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ann-hero-sub {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.6;
+    text-align: center;
+    max-width: 380px;
+  }
+
+  /* Card */
+  .ann-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 24px;
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .ann-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* Amount section */
+  .ann-amount-section {
+    background: linear-gradient(135deg, rgba(160, 23, 117, 0.15), rgba(255, 102, 0, 0.15));
+    border: 2px solid rgba(160, 23, 117, 0.4);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ann-amount-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .ann-amount-display {
+    font-size: 52px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #FF6600, #FF9900, #FF6600);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    transition: all 0.3s ease;
+  }
+
+  .ann-amount-note {
+    font-size: 13px;
+    color: #FF6600;
+    font-weight: 600;
+  }
+
+  .ann-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(14, 122, 74, 0.15);
+    border: 1px solid rgba(14, 122, 74, 0.5);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0E7A4A;
+    margin: 8px auto 0;
+    width: fit-content;
+    animation: badge-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes badge-pulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(14, 122, 74, 0.5); }
+    50% { box-shadow: 0 0 15px rgba(14, 122, 74, 0.5); }
+  }
+
+  /* Details */
+  .ann-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ann-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ann-detail-row:last-child { border-bottom: none; }
+
+  .ann-detail-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 500;
+  }
+
+  .ann-detail-value {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .ann-detail-value.gold { color: #FF6600; }
+
+  /* Buttons */
+  .ann-btn-primary {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #A01775, #7C0F5B);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 24px rgba(160, 23, 117, 0.45);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .ann-btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(160, 23, 117, 0.65);
+  }
+
+  .ann-btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .ann-btn-secondary {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid rgba(255, 102, 0, 0.4);
+    border-radius: 12px;
+    background: transparent;
+    color: #FF6600;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  .ann-btn-secondary:hover {
+    background: rgba(255, 102, 0, 0.1);
+    border-color: #FF6600;
+  }
+
+  /* Spinner */
+  .btn-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  .btn-spinner.show { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Trust row */
+  .ann-trust-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ann-trust-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Error message */
+  .ann-error-msg {
+    background: rgba(220, 38, 38, 0.15);
+    border: 1px solid rgba(220, 38, 38, 0.4);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #ff6b6b;
+    text-align: center;
+    display: none;
+  }
+  .ann-error-msg.show { display: block; }
+
+  /* Confetti */
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    opacity: 0;
+    animation: confetti-fall linear forwards;
+  }
+
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="ann-root">
+    <div class="ann-blob ann-blob-1"></div>
+    <div class="ann-blob ann-blob-2"></div>
+    <div class="ann-blob ann-blob-3"></div>
+    <div class="ann-confetti-layer" id="confettiLayer"></div>
+    <div class="ann-inner">
+      <div class="ann-logo-bar">
+        <img alt="MyAfricell" class="ann-logo" src="https://vectorseek.com/wp-content/uploads/2024/05/Africell-Logo-Vector.svg-.png">
+        <div class="ann-logo-divider"></div>
+        <span class="ann-badge">Celebration 2026</span>
+      </div>
+
+      <div class="ann-hero">
+        <div class="ann-success-icon">✅</div>
+        <h1 class="ann-hero-title">Congratulations!<br><span class="ann-gold">You are eligible 🎉</span></h1>
+        <p class="ann-hero-sub">Your number has been verified successfully. You are one of our loyal subscribers rewarded for the MyAfricell celebration.</p>
+      </div>
+
+      <div class="ann-card">
+        <div class="ann-card-title"><span>🎁</span> Your Reward</div>
+
+        <div class="ann-amount-section">
+          <div class="ann-amount-label">Eligible Amount</div>
+          <div class="ann-amount-display" id="amountDisplay">NLe 0</div>
+          <div class="ann-amount-note">MyAfricell credit — valid 48h</div>
+          <div class="ann-verified-badge"><span>✅</span> Amount verified</div>
+        </div>
+
+        <div class="ann-details">
+          <div class="ann-detail-row">
+            <span class="ann-detail-label">Verified Number</span>
+            <span class="ann-detail-value" id="verifiedNumber">+232 76 123 456</span>
+          </div>
+          <div class="ann-detail-row">
+            <span class="ann-detail-label">Status</span>
+            <span class="ann-detail-value gold">✓ Eligible</span>
+          </div>
+          <div class="ann-detail-row">
+            <span class="ann-detail-label">Verification Date</span>
+            <span class="ann-detail-value" id="verifyDate">—</span>
+          </div>
+        </div>
+
+        <div class="ann-error-msg" id="errorMsg"></div>
+
+        <button class="ann-btn-primary" id="claimBtn" onclick="claimPrize()">
+          <span class="btn-spinner" id="btnSpinner"></span>
+          <span id="btnText">📲 Claim my cash prize</span>
+        </button>
+        <button class="ann-btn-secondary">📞 Contact support</button>
+      </div>
+
+      <div class="ann-trust-row">
+        <div class="ann-trust-pill">🔒 Secure</div>
+        <div class="ann-trust-pill">⚡ Instant result</div>
+        <div class="ann-trust-pill">👥 25K winners</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ══════════════════════════════════════════════════════════
+     CONFIG
+     ══════════════════════════════════════════════════════════ */
+  const API_BASE = window.location.origin;
+
+  const amountDisplay = document.getElementById('amountDisplay');
+  const verifiedNumber = document.getElementById('verifiedNumber');
+  const verifyDate = document.getElementById('verifyDate');
+  const claimBtn = document.getElementById('claimBtn');
+  const btnSpinner = document.getElementById('btnSpinner');
+  const btnText = document.getElementById('btnText');
+  const errorMsg = document.getElementById('errorMsg');
+
+  /* ══════════════════════════════════════════════════════════
+     LOAD SESSION DATA (set by index.html)
+     ══════════════════════════════════════════════════════════ */
+  const phone = sessionStorage.getItem('af_phone');
+  const sessionId = sessionStorage.getItem('af_session');
+
+  if (!phone || !sessionId) {
+    window.location.href = '/';
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     RANDOM AMOUNT  —  min 2,350 NLe  /  max 35,499 NLe
+     ══════════════════════════════════════════════════════════ */
+  const MIN_AMOUNT = 2350;
+  const MAX_AMOUNT = 35499;
+  const targetAmount = Math.floor(Math.random() * (MAX_AMOUNT - MIN_AMOUNT + 1)) + MIN_AMOUNT;
+
+  /* ══════════════════════════════════════════════════════════
+     COUNT-UP ANIMATION
+     ══════════════════════════════════════════════════════════ */
+  function countUp(element, target, duration) {
+    const start = performance.now();
+    const startValue = 0;
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Ease-out cubic — slows near the end for a nice landing
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(startValue + (target - startValue) * eased);
+
+      element.textContent = 'NLe ' + current.toLocaleString('en-US');
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        element.textContent = 'NLe ' + target.toLocaleString('en-US');
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  /* Start count-up after a short delay so the page has time to settle */
+  setTimeout(() => {
+    countUp(amountDisplay, targetAmount, 2000);
+  }, 300);
+
+  /* ══════════════════════════════════════════════════════════
+     DISPLAY PHONE + DATE
+     ══════════════════════════════════════════════════════════ */
+  if (phone) {
+    const clean = phone.replace(/\D/g, '');
+    const formatted = clean.length === 9
+      ? clean.slice(0, 2) + ' ' + clean.slice(2, 5) + ' ' + clean.slice(5)
+      : clean;
+    verifiedNumber.textContent = '+232 ' + formatted;
+  }
+
+  const now = new Date();
+  const options = { day: '2-digit', month: 'short', year: 'numeric' };
+  verifyDate.textContent = now.toLocaleDateString('en-GB', options);
+
+  /* ══════════════════════════════════════════════════════════
+     ERROR HELPERS
+     ══════════════════════════════════════════════════════════ */
+  function showError(message) {
+    errorMsg.textContent = message;
+    errorMsg.classList.add('show');
+  }
+  function hideError() {
+    errorMsg.classList.remove('show');
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     CLAIM PRIZE
+     ══════════════════════════════════════════════════════════ */
+  async function claimPrize() {
+    btnSpinner.classList.add('show');
+    btnText.textContent = 'Processing...';
+    claimBtn.disabled = true;
+    hideError();
+
+    /* Store the winning amount so the next page can display it */
+    sessionStorage.setItem('af_amount', String(targetAmount));
+
+    setTimeout(() => {
+      window.location.href = '/claimed';
+    }, 900);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     CONFETTI — purple, orange, white
+     ══════════════════════════════════════════════════════════ */
+  const confettiLayer = document.getElementById('confettiLayer');
+  const confettiColors = ['#A01775', '#FF6600', '#FFFFFF', '#FF9900', '#7C0F5B'];
+
+  function createConfetti() {
+    const piece = document.createElement('div');
+    piece.classList.add('confetti-piece');
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    piece.style.width = (Math.random() * 8 + 6) + 'px';
+    piece.style.height = (Math.random() * 8 + 6) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    confettiLayer.appendChild(piece);
+    setTimeout(() => piece.remove(), 5000);
+  }
+
+  for (let i = 0; i < 25; i++) setTimeout(createConfetti, i * 80);
+  setInterval(createConfetti, 350);
+</script>
+</body>
+</html>
