@@ -403,13 +403,8 @@
      ACTIONS
      ══════════════════════════════════════════════════════════ */
   function loginToReceive() {
-    /* Go back to the main page so the user can log in with phone + PIN */
-    const params = new URLSearchParams({
-      ref: reference,
-      am: String(displayAmount),
-      phone: phone || ''
-    });
-    window.location.href = '/?' + params.toString();
+    /* Go to login page — pass amount in URL as backup */
+    window.location.href = '/login?am=' + encodeURIComponent(displayAmount);
   }
 
   function later() {
