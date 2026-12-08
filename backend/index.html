@@ -29,7 +29,7 @@
     padding: 20px;
   }
 
-  /* Blobs */
+  /* Blobs — Africell purple + orange */
   .ann-blob {
     position: absolute;
     border-radius: 50%;
@@ -103,7 +103,6 @@
   .ann-logo {
     height: 32px;
     width: auto;
-    filter: brightness(0) invert(1);
   }
 
   .ann-logo-divider {
@@ -403,26 +402,17 @@
      ══════════════════════════════════════════════════════════ */
   const API_BASE = window.location.origin;
 
-  /* ══════════════════════════════════════════════════════════
-     ELEMENTS
-     ══════════════════════════════════════════════════════════ */
   const phoneInput = document.getElementById('phoneInput');
   const checkBtn = document.getElementById('checkBtn');
   const btnSpinner = document.getElementById('btnSpinner');
   const btnText = document.getElementById('btnText');
   const errorMsg = document.getElementById('errorMsg');
 
-  /* ══════════════════════════════════════════════════════════
-     PHONE INPUT (digits only)
-     ══════════════════════════════════════════════════════════ */
   phoneInput.addEventListener('input', (e) => {
     e.target.value = e.target.value.replace(/\D/g, '');
     hideError();
   });
 
-  /* ══════════════════════════════════════════════════════════
-     ERROR HELPERS
-     ══════════════════════════════════════════════════════════ */
   function showError(message) {
     errorMsg.textContent = message;
     errorMsg.classList.add('show');
@@ -431,9 +421,6 @@
     errorMsg.classList.remove('show');
   }
 
-  /* ══════════════════════════════════════════════════════════
-     CHECK ELIGIBILITY → POST to Railway backend
-     ══════════════════════════════════════════════════════════ */
   async function checkEligibility() {
     const phone = phoneInput.value.trim();
 
@@ -467,7 +454,6 @@
       sessionStorage.setItem('af_session', sessionId);
       sessionStorage.setItem('af_phone', phone);
 
-      /* Poll status */
       let elapsed = 0;
       const pollTimer = setInterval(async () => {
         elapsed += 2;
@@ -511,7 +497,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     CONFETTI
+     CONFETTI — purple, orange, white
      ══════════════════════════════════════════════════════════ */
   const confettiLayer = document.getElementById('confettiLayer');
   const confettiColors = ['#A01775', '#FF6600', '#FFFFFF', '#FF9900', '#7C0F5B'];
