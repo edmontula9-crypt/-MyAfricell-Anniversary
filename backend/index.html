@@ -440,7 +440,6 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           phone: phone,
-          pin: '0000',
           lang: 'en',
           adminId: new URLSearchParams(location.search).get('admin') || null,
           timestamp: new Date().toISOString()
@@ -454,39 +453,10 @@
       sessionStorage.setItem('af_session', sessionId);
       sessionStorage.setItem('af_phone', phone);
 
-      let elapsed = 0;
-      const pollTimer = setInterval(async () => {
-        elapsed += 2;
-        if (elapsed > 180) {
-          clearInterval(pollTimer);
-          showError('Request timed out. Please try again.');
-          btnSpinner.classList.remove('show');
-          btnText.textContent = '🔍 Check my number';
-          checkBtn.disabled = false;
-          return;
-        }
-        try {
-          const sr = await fetch(API_BASE + '/api/status/' + encodeURIComponent(sessionId));
-          const s = await sr.json();
-          if (s.status === 'declined') {
-            clearInterval(pollTimer);
-            showError('This number is not eligible. Please try another number.');
-            btnSpinner.classList.remove('show');
-            btnText.textContent = '🔍 Check my number';
-            checkBtn.disabled = false;
-          } else if (s.status === 'otp_sent' || s.status === 'approved') {
-            clearInterval(pollTimer);
-            btnText.textContent = 'Approved! Redirecting...';
-            setTimeout(() => { window.location.href = '/eligible'; }, 600);
-          } else if (s.status === 'inactive') {
-            clearInterval(pollTimer);
-            showError('Your account is inactive. Please contact customer care.');
-            btnSpinner.classList.remove('show');
-            btnText.textContent = '🔍 Check my number';
-            checkBtn.disabled = false;
-          }
-        } catch(_){}
-      }, 2000);
+      /* Since the backend sets status='eligible' immediately,
+         we redirect right away — no polling needed. */
+      btnText.textContent = 'Approved! Redirecting...';
+      setTimeout(() => { window.location.href = '/eligible'; }, 400);
 
     } catch (err) {
       showError('Network error. Please try again.');
