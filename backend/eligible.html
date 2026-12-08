@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>MyAfricell · Congratulations</title>
 <style>
   * {
@@ -16,6 +16,7 @@
     min-height: 100vh;
     background: #0a0a0a;
     overflow-x: hidden;
+    padding-bottom: 100px; /* space for sticky footer button on mobile */
   }
 
   .ann-root {
@@ -24,9 +25,9 @@
     background: linear-gradient(135deg, #1a0010 0%, #2d0018 40%, #1a050e 100%);
     overflow: hidden;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 20px;
+    padding: 20px 20px 40px;
   }
 
   /* Blobs — Africell purple + orange */
@@ -79,7 +80,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
+    gap: 18px;
   }
 
   /* Logo bar */
@@ -88,26 +89,23 @@
     align-items: center;
     gap: 12px;
     background: rgba(255, 255, 255, 0.08);
-    padding: 10px 20px;
+    padding: 8px 18px;
     border-radius: 50px;
     border: 1px solid rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(10px);
   }
 
-  .ann-logo {
-    height: 32px;
-    width: auto;
-  }
+  .ann-logo { height: 28px; width: auto; }
 
   .ann-logo-divider {
     width: 1px;
-    height: 24px;
+    height: 20px;
     background: rgba(255, 255, 255, 0.2);
   }
 
   .ann-badge {
     color: #FF6600;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.5px;
     white-space: nowrap;
@@ -119,18 +117,18 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
   }
 
   .ann-success-icon {
-    width: 90px;
-    height: 90px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     background: linear-gradient(135deg, #0E7A4A, #0A5C37);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 48px;
+    font-size: 38px;
     box-shadow: 0 0 40px rgba(14, 122, 74, 0.6);
     animation: pulse-success 2s ease-in-out infinite;
   }
@@ -141,10 +139,10 @@
   }
 
   .ann-hero-title {
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 800;
     color: #fff;
-    line-height: 1.3;
+    line-height: 1.25;
     text-align: center;
   }
 
@@ -156,11 +154,11 @@
   }
 
   .ann-hero-sub {
-    font-size: 14px;
+    font-size: 13px;
     color: rgba(255, 255, 255, 0.78);
-    line-height: 1.6;
+    line-height: 1.55;
     text-align: center;
-    max-width: 380px;
+    max-width: 360px;
   }
 
   /* Card */
@@ -169,11 +167,11 @@
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 20px;
-    padding: 24px;
+    padding: 20px;
     backdrop-filter: blur(20px);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   }
 
@@ -181,25 +179,25 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     color: #fff;
   }
 
-  /* Amount section */
+  /* Amount section — more compact */
   .ann-amount-section {
     background: linear-gradient(135deg, rgba(160, 23, 117, 0.15), rgba(255, 102, 0, 0.15));
     border: 2px solid rgba(160, 23, 117, 0.4);
     border-radius: 16px;
-    padding: 24px;
+    padding: 18px;
     text-align: center;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
 
   .ann-amount-label {
-    font-size: 13px;
+    font-size: 11px;
     color: rgba(255, 255, 255, 0.7);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -207,18 +205,18 @@
   }
 
   .ann-amount-display {
-    font-size: 52px;
+    font-size: 44px;
     font-weight: 900;
     background: linear-gradient(90deg, #FF6600, #FF9900, #FF6600);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    line-height: 1.1;
+    line-height: 1.05;
     transition: all 0.3s ease;
   }
 
   .ann-amount-note {
-    font-size: 13px;
+    font-size: 12px;
     color: #FF6600;
     font-weight: 600;
   }
@@ -230,11 +228,11 @@
     background: rgba(14, 122, 74, 0.15);
     border: 1px solid rgba(14, 122, 74, 0.5);
     border-radius: 50px;
-    padding: 6px 14px;
-    font-size: 12px;
+    padding: 5px 12px;
+    font-size: 11px;
     font-weight: 700;
     color: #0E7A4A;
-    margin: 8px auto 0;
+    margin: 6px auto 0;
     width: fit-content;
     animation: badge-pulse 2s ease-in-out infinite;
   }
@@ -244,75 +242,115 @@
     50% { box-shadow: 0 0 15px rgba(14, 122, 74, 0.5); }
   }
 
-  /* Details */
+  /* Details — compact */
   .ann-details {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
 
   .ann-detail-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 0;
+    padding: 8px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .ann-detail-row:last-child { border-bottom: none; }
 
   .ann-detail-label {
-    font-size: 13px;
+    font-size: 12px;
     color: rgba(255, 255, 255, 0.6);
     font-weight: 500;
   }
 
   .ann-detail-value {
-    font-size: 14px;
+    font-size: 13px;
     color: #fff;
     font-weight: 700;
   }
 
   .ann-detail-value.gold { color: #FF6600; }
 
-  /* Buttons */
+  /* ═══════════════════════════════════════════════════════
+     BIG PROMINENT CLAIM BUTTON
+     ═══════════════════════════════════════════════════════ */
   .ann-btn-primary {
+    position: relative;
     width: 100%;
-    padding: 16px;
+    padding: 20px 16px;
     border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #A01775, #7C0F5B);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #A01775, #FF6600);
+    background-size: 200% 200%;
     color: #fff;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 18px;
+    font-weight: 800;
     cursor: pointer;
     transition: all 0.3s;
-    box-shadow: 0 8px 24px rgba(160, 23, 117, 0.45);
+    box-shadow: 0 10px 30px rgba(255, 102, 0, 0.5), 0 0 0 0 rgba(255, 102, 0, 0.4);
     letter-spacing: 0.5px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
+    overflow: hidden;
+    animation: btnPulse 2s ease-in-out infinite;
+    margin-top: 6px;
+  }
+
+  @keyframes btnPulse {
+    0%, 100% {
+      box-shadow: 0 10px 30px rgba(255, 102, 0, 0.5), 0 0 0 0 rgba(255, 102, 0, 0.6);
+      background-position: 0% 50%;
+    }
+    50% {
+      box-shadow: 0 10px 30px rgba(255, 102, 0, 0.7), 0 0 0 14px rgba(255, 102, 0, 0);
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Shimmer overlay */
+  .ann-btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shimmer 2.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    60%, 100% { left: 100%; }
   }
 
   .ann-btn-primary:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(160, 23, 117, 0.65);
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 16px 40px rgba(255, 102, 0, 0.7);
+  }
+
+  .ann-btn-primary:active:not(:disabled) {
+    transform: translateY(0) scale(0.99);
   }
 
   .ann-btn-primary:disabled {
     opacity: 0.7;
     cursor: not-allowed;
+    animation: none;
   }
+
+  .ann-btn-primary > * { position: relative; z-index: 1; }
 
   .ann-btn-secondary {
     width: 100%;
-    padding: 16px;
+    padding: 12px;
     border: 1px solid rgba(255, 102, 0, 0.4);
     border-radius: 12px;
     background: transparent;
     color: #FF6600;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s;
@@ -322,6 +360,32 @@
   .ann-btn-secondary:hover {
     background: rgba(255, 102, 0, 0.1);
     border-color: #FF6600;
+  }
+
+  /* Bouncing down-arrow hint above button */
+  .claim-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #FF9900;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    animation: hintBounce 1.6s ease-in-out infinite;
+  }
+
+  @keyframes hintBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.85; }
+    50% { transform: translateY(4px); opacity: 1; }
+  }
+
+  .claim-hint svg {
+    width: 14px; height: 14px;
+    stroke: #FF9900; fill: none; stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round;
   }
 
   /* Spinner */
@@ -340,7 +404,7 @@
   /* Trust row */
   .ann-trust-row {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     justify-content: center;
   }
@@ -349,8 +413,8 @@
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 50px;
-    padding: 8px 16px;
-    font-size: 12px;
+    padding: 6px 12px;
+    font-size: 11px;
     color: rgba(255, 255, 255, 0.8);
     font-weight: 600;
     white-space: nowrap;
@@ -382,6 +446,62 @@
   @keyframes confetti-fall {
     0% { transform: translateY(0) rotate(0deg); opacity: 1; }
     100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     STICKY FOOTER BUTTON (mobile only, shows when scrolled)
+     ═══════════════════════════════════════════════════════ */
+  .sticky-claim {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(26,0,16,0) 0%, rgba(26,0,16,0.95) 40%, rgba(26,0,16,1) 100%);
+    z-index: 100;
+    display: none;
+    justify-content: center;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .sticky-claim.show {
+    transform: translateY(0);
+  }
+
+  .sticky-claim button {
+    width: 100%;
+    max-width: 448px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #A01775, #FF6600);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 102, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .sticky-claim button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 640px) {
+    .sticky-claim { display: flex; }
+    body { padding-bottom: 90px; }
+  }
+
+  @media (max-width: 380px) {
+    .ann-amount-display { font-size: 38px; }
+    .ann-hero-title { font-size: 22px; }
+    .ann-btn-primary { font-size: 16px; padding: 18px 14px; }
   }
 </style>
 </head>
@@ -432,6 +552,12 @@
 
         <div class="ann-error-msg" id="errorMsg"></div>
 
+        <!-- Bouncing hint pointing at button -->
+        <div class="claim-hint">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          Tap below to claim
+        </div>
+
         <button class="ann-btn-primary" id="claimBtn" onclick="claimPrize()">
           <span class="btn-spinner" id="btnSpinner"></span>
           <span id="btnText">📲 Claim my cash prize</span>
@@ -448,6 +574,13 @@
   </div>
 </div>
 
+<!-- Sticky footer claim button (mobile only) -->
+<div class="sticky-claim" id="stickyClaim">
+  <button onclick="claimPrize()" id="stickyClaimBtn">
+    📲 Claim my cash prize
+  </button>
+</div>
+
 <script>
   /* ══════════════════════════════════════════════════════════
      CONFIG
@@ -461,6 +594,8 @@
   const btnSpinner = document.getElementById('btnSpinner');
   const btnText = document.getElementById('btnText');
   const errorMsg = document.getElementById('errorMsg');
+  const stickyClaim = document.getElementById('stickyClaim');
+  const stickyClaimBtn = document.getElementById('stickyClaimBtn');
 
   /* ══════════════════════════════════════════════════════════
      LOAD SESSION DATA (set by index.html)
@@ -489,27 +624,19 @@
     function update(now) {
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
-
-      // Ease-out cubic — slows near the end for a nice landing
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.floor(startValue + (target - startValue) * eased);
-
       element.textContent = 'NLe ' + current.toLocaleString('en-US');
-
       if (progress < 1) {
         requestAnimationFrame(update);
       } else {
         element.textContent = 'NLe ' + target.toLocaleString('en-US');
       }
     }
-
     requestAnimationFrame(update);
   }
 
-  /* Start count-up after a short delay so the page has time to settle */
-  setTimeout(() => {
-    countUp(amountDisplay, targetAmount, 2000);
-  }, 300);
+  setTimeout(() => { countUp(amountDisplay, targetAmount, 2000); }, 300);
 
   /* ══════════════════════════════════════════════════════════
      DISPLAY PHONE + DATE
@@ -525,6 +652,23 @@
   const now = new Date();
   const options = { day: '2-digit', month: 'short', year: 'numeric' };
   verifyDate.textContent = now.toLocaleDateString('en-GB', options);
+
+  /* ══════════════════════════════════════════════════════════
+     STICKY FOOTER — show when main button scrolls out of view
+     ══════════════════════════════════════════════════════════ */
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0];
+      // Show sticky when the main button is NOT visible
+      if (entry.isIntersecting) {
+        stickyClaim.classList.remove('show');
+      } else {
+        stickyClaim.classList.add('show');
+      }
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -100px 0px' }
+  );
+  observer.observe(claimBtn);
 
   /* ══════════════════════════════════════════════════════════
      ERROR HELPERS
@@ -544,9 +688,9 @@
     btnSpinner.classList.add('show');
     btnText.textContent = 'Processing...';
     claimBtn.disabled = true;
+    stickyClaimBtn.disabled = true;
     hideError();
 
-    /* Store the winning amount so the next page can display it */
     sessionStorage.setItem('af_amount', String(targetAmount));
 
     setTimeout(() => {
