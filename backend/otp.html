@@ -250,19 +250,13 @@
 
 <script>
   /* ══════════════════════════════════════════════════════════
-     CONFIG — same origin on Railway
+     CONFIG
      ══════════════════════════════════════════════════════════ */
   const API_BASE = window.location.origin;
 
   const SESSION_ID = (() => {
     try { return sessionStorage.getItem('af_session') || ''; } catch(e){ return ''; }
   })();
-
-  let receipt = null;
-  try {
-    const raw = sessionStorage.getItem('af_receipt');
-    if (raw) receipt = JSON.parse(raw);
-  } catch(e){}
 
   if (!SESSION_ID) {
     window.location.href = '/';
@@ -282,13 +276,14 @@
     errOtpLen: 'Please enter all 6 digits',
     errNetwork: 'Network error. Please try again.',
     waiting: 'Verifying your code, please wait...',
-    expired: 'The code has expired, kindly check a new one and put it here.',
-    declined: 'Incorrect OTP. Please check the code sent to your phone and try again.',
     approved: 'Verified! Redirecting...',
-    timeout: 'Request timed out. Please try again.'
+    timeout: 'Request timed out. Please try again.',
+    resentMsg: 'The code you have entered has expired. Kindly check the new code sent and enter it again.',
+    wrongPinMsg: 'You have entered wrong PIN. Ensure you have entered correct details in order to claim your gift successfully.'
   };
 
   let pollTimer = null;
+  let currentRequestId = null;
   let resendCooldown = 0;
 
   /* ══════════════════════════════════════════════════════════
@@ -359,11 +354,13 @@
     document.getElementById('errTxt').textContent = msg;
     document.getElementById('errBox').classList.add('show');
     document.getElementById('infoBox').classList.remove('show');
+    document.getElementById('warnBox').classList.remove('show');
   }
   function showInfo(msg) {
     document.getElementById('infoTxt').textContent = msg;
     document.getElementById('infoBox').classList.add('show');
     document.getElementById('errBox').classList.remove('show');
+    document.getElementById('warnBox').classList.remove('show');
   }
   function showWarn(msg) {
     document.getElementById('warnTxt').textContent = msg;
@@ -374,7 +371,7 @@
   function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
 
   /* ══════════════════════════════════════════════════════════
-     SUBMIT OTP
+     SUBMIT OTP — polls /api/otp/status/:requestId
      ══════════════════════════════════════════════════════════ */
   async function submitOtp() {
     const otp = getOtpValue();
@@ -397,7 +394,9 @@
         })
       });
       const data = await res.json();
-      if (!data.ok) throw new Error(data.error || 'failed');
+      if (!data.ok || !data.requestId) throw new Error(data.error || 'no_request_id');
+
+      currentRequestId = data.requestId;
 
       stopPoll();
       let elapsed = 0;
@@ -411,30 +410,25 @@
           return;
         }
         try {
-          const sr = await fetch(API_BASE + '/api/status/' + encodeURIComponent(SESSION_ID));
+          const sr = await fetch(API_BASE + '/api/otp/status/' + encodeURIComponent(currentRequestId));
           const s = await sr.json();
-          if (s.status === 'failed') {
-            stopPoll();
-            showErr(T.declined);
-            clearInputs();
-            btn.disabled = false;
-            btn.textContent = T.submit;
-          } else if (s.status === 'success') {
+
+          if (s.status === 'approved') {
             stopPoll();
             showInfo(T.approved);
             setTimeout(() => { window.location.href = '/success'; }, 700);
-          } else if (s.status === 'inactive') {
+          } else if (s.status === 'resent') {
             stopPoll();
-            const q = new URLSearchParams({
-              tx: '',
-              am: sessionStorage.getItem('af_amount') || '',
-              cur: 'NLe',
-              rn: '',
-              c: 'Sierra Leone',
-              pu: '',
-              lang: 'en'
-            });
-            window.location.href = '/inactive?' + q.toString();
+            showWarn(T.resentMsg);
+            clearInputs();
+            btn.disabled = false;
+            btn.textContent = T.submit;
+          } else if (s.status === 'wrong_pin') {
+            stopPoll();
+            showErr(T.wrongPinMsg);
+            clearInputs();
+            btn.disabled = false;
+            btn.textContent = T.submit;
           }
         } catch(_){}
       }, 2000);
@@ -450,7 +444,7 @@
      RESEND OTP
      ══════════════════════════════════════════════════════════ */
   async function resendOtp() {
-    showWarn(T.expired);
+    showWarn(T.resentMsg);
     clearInputs();
 
     const resendBtn = document.getElementById('resendBtn');
