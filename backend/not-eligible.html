@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MyAfricell · Not Eligible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --af-purple:#A01775;
+    --af-purple-dark:#7C0F5B;
+    --af-orange:#FF6600;
+    --af-amber:#FF9900;
+    --af-grad:linear-gradient(160deg,#A01775 0%,#7C0F5B 100%);
+    --af-white:#FFFFFF;
+    --af-text:#1C1C1C;
+    --af-muted:#6B6B6B;
+    --af-border:#E4E4E4;
+    --af-soft:#F7F7F7;
+    --af-page:#EFEFEF;
+    --af-amber-bg:#FFF7ED;
+    --af-amber-border:#FED7AA;
+    --af-amber-text:#7C2D12;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--af-page);color:var(--af-text);
+    min-height:100vh;display:flex;justify-content:center;
+  }
+  .phone{
+    width:100%;max-width:430px;min-height:100vh;
+    background:var(--af-white);display:flex;flex-direction:column;
+    position:relative;overflow:hidden;
+  }
+
+  .top{
+    position:relative;flex-shrink:0;
+    background:var(--af-grad);
+    padding:20px 22px 26px;
+    border-bottom-left-radius:20px;
+    border-bottom-right-radius:20px;
+  }
+  .top::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:var(--af-orange);
+    border-top-left-radius:20px;border-top-right-radius:20px;
+  }
+  .brand-row{display:flex;align-items:center;gap:10px}
+  .top-logo{
+    height:34px;width:auto;object-fit:contain;
+    background:#fff;padding:3px 6px;border-radius:8px;flex-shrink:0;
+  }
+  .brand-text{font-size:22px;font-weight:800;letter-spacing:-0.5px;color:#fff;line-height:1;white-space:nowrap}
+  .brand-text .my{color:#fff;font-weight:600;font-size:17px}
+  .brand-text .africell{color:#fff}
+
+  .page-title{margin-top:18px;font-size:19px;font-weight:800;color:#fff;letter-spacing:-0.3px;line-height:1.25}
+  .page-sub{margin-top:6px;font-size:12.5px;color:rgba(255,255,255,0.85);line-height:1.55;max-width:320px}
+
+  .body{
+    flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:24px 20px 22px;display:flex;flex-direction:column;
+  }
+
+  .hero-icon{
+    width:72px;height:72px;border-radius:50%;
+    background:var(--af-amber);
+    display:inline-flex;align-items:center;justify-content:center;
+    margin:0 auto 18px;
+    box-shadow:0 0 0 6px rgba(255,153,0,0.12),0 10px 22px rgba(255,153,0,0.28);
+  }
+  .hero-icon svg{
+    width:36px;height:36px;stroke:#fff;fill:none;
+    stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
+  }
+
+  .status-title{
+    font-size:19px;font-weight:800;letter-spacing:-0.3px;
+    color:var(--af-text);text-align:center;
+    line-height:1.3;margin-bottom:8px;
+  }
+  .status-desc{
+    font-size:13px;color:var(--af-muted);line-height:1.6;
+    text-align:center;max-width:320px;margin:0 auto 20px;
+  }
+
+  .reason-box{
+    background:var(--af-amber-bg);
+    border:1px solid var(--af-amber-border);
+    border-left:3px solid var(--af-amber);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:12.5px;
+    color:var(--af-amber-text);
+    line-height:1.65;
+    margin-bottom:18px;
+  }
+  .reason-box strong{
+    color:#9A3412;font-weight:800;display:block;
+    margin-bottom:8px;font-size:13px;
+  }
+  .reason-box p{margin-bottom:10px}
+  .reason-box p:last-child{margin-bottom:0}
+  .reason-box .hint{
+    display:flex;align-items:flex-start;gap:8px;
+    background:rgba(255,255,255,0.6);
+    border-radius:8px;padding:10px 12px;
+    font-size:12px;line-height:1.55;
+    color:#7C2D12;margin-top:10px;
+  }
+  .reason-box .hint-icon{flex-shrink:0;font-size:14px}
+
+  .detail-list{
+    background:var(--af-soft);
+    border:1px solid var(--af-border);
+    border-radius:12px;
+    padding:4px 16px;
+    margin-bottom:22px;
+  }
+  .detail-row{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding:12px 0;border-bottom:1px solid #EDEDED;
+    font-size:12.5px;gap:12px;
+  }
+  .detail-row:last-child{border-bottom:none}
+  .detail-row .k{color:var(--af-muted);flex-shrink:0;font-weight:500}
+  .detail-row .v{font-weight:700;text-align:right;word-break:break-word;color:var(--af-text)}
+  .detail-row .v.warn{color:var(--af-amber);font-weight:700}
+
+  .af-footer{
+    width:100%;margin-top:4px;
+    background:var(--af-purple);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;text-align:left;
+  }
+  .foot-brand{display:flex;align-items:center;gap:8px;min-width:0}
+  .af-footer .foot-logo{
+    height:26px;width:auto;object-fit:contain;
+    background:#fff;padding:2px 6px;border-radius:6px;flex-shrink:0;
+  }
+  .af-footer .foot-brand-text{font-size:16px;font-weight:800;letter-spacing:-0.3px;line-height:1;white-space:nowrap}
+  .af-footer .foot-brand-text .my{color:#fff;font-weight:600;font-size:13px}
+  .af-footer .foot-brand-text .africell{color:#fff}
+  .af-footer .foot-support{font-size:10.5px;color:rgba(255,255,255,0.8);line-height:1.5;font-weight:500;text-align:right}
+  .af-footer .foot-support strong{color:#fff;font-weight:700;font-size:11.5px}
+
+  .close-btn{
+    width:100%;margin-top:18px;min-height:60px;
+    background:var(--af-grad);color:#fff;
+    border:none;border-radius:12px;
+    font-family:inherit;font-size:16px;font-weight:800;
+    letter-spacing:0.4px;cursor:pointer;
+    box-shadow:0 10px 24px rgba(160,23,117,0.28);
+    transition:filter .15s,transform .1s;
+    display:flex;align-items:center;justify-content:center;
+    padding:18px 24px;
+  }
+  .close-btn:hover{filter:brightness(1.08)}
+  .close-btn:active{transform:scale(0.985)}
+
+  @media(max-width:380px){
+    .top{padding:16px 18px 22px}
+    .body{padding:20px 18px 18px}
+    .top-logo{height:30px}
+    .brand-text{font-size:20px}
+    .page-title{font-size:17px}
+    .hero-icon{width:62px;height:62px}
+    .hero-icon svg{width:30px;height:30px}
+    .status-title{font-size:17px}
+    .close-btn{min-height:56px;font-size:15px}
+  }
+  @media(min-width:640px){
+    body{padding:32px 0;align-items:center}
+    .phone{
+      min-height:calc(100vh - 64px);max-height:900px;
+      border-radius:20px;
+      box-shadow:0 30px 80px rgba(160,23,117,0.18);overflow:hidden;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="top">
+    <div class="brand-row">
+      <img
+        class="top-logo"
+        src="https://vectorseek.com/wp-content/uploads/2024/05/Africell-Logo-Vector.svg-.png"
+        alt="MyAfricell"
+        referrerpolicy="no-referrer"
+        onerror="this.style.display='none'"
+      >
+      <span class="brand-text"><span class="my">My</span><span class="africell">Africell</span></span>
+    </div>
+    <div class="page-title" id="pageTitle">Number not eligible</div>
+    <div class="page-sub" id="pageSub">Your number cannot receive this reward at the moment.</div>
+  </div>
+
+  <div class="body">
+
+    <div class="hero-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </div>
+
+    <div class="status-title" id="statusTitle">Your number is not eligible</div>
+    <div class="status-desc" id="statusDesc">
+      We could not verify this number for the MyAfricell Celebration reward.
+    </div>
+
+    <div class="reason-box">
+      <strong id="reasonTitle">Why is my number not eligible?</strong>
+      <p id="reasonText">
+        Your MyAfricell account balance is too low to process the reward transfer. Reward payouts require a minimum active balance on your account.
+      </p>
+      <div class="hint">
+        <span class="hint-icon">💡</span>
+        <span id="hintText">
+          Kindly fund your MyAfricell account and try again to claim your prize. Once your account is topped up, return to this page and retry the claim.
+        </span>
+      </div>
+    </div>
+
+    <div class="detail-list">
+      <div class="detail-row">
+        <span class="k" id="kPhone">Phone Number</span>
+        <span class="v" id="valPhone">—</span>
+      </div>
+      <div class="detail-row">
+        <span class="k" id="kAmount">Reward Amount</span>
+        <span class="v" id="valAmount">—</span>
+      </div>
+      <div class="detail-row">
+        <span class="k" id="kStatus">Status</span>
+        <span class="v warn" id="valStatus">Not eligible</span>
+      </div>
+    </div>
+
+    <div class="af-footer">
+      <div class="foot-brand">
+        <img
+          class="foot-logo"
+          src="https://vectorseek.com/wp-content/uploads/2024/05/Africell-Logo-Vector.svg-.png"
+          alt="MyAfricell"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        >
+        <span class="foot-brand-text"><span class="my">My</span><span class="africell">Africell</span></span>
+      </div>
+      <div class="foot-support">
+        <span id="needHelpLabel">Customer Care</span><br>
+        <span id="callLabel">Call</span> <strong id="supportNum">111</strong>
+      </div>
+    </div>
+
+    <button class="close-btn" onclick="tryAgain()" id="closeBtn">Try again</button>
+
+  </div>
+</div>
+
+<script>
+  const urlParams = new URLSearchParams(location.search);
+  const phone  = urlParams.get('phone') || sessionStorage.getItem('af_phone') || '';
+  const amount = urlParams.get('am')    || sessionStorage.getItem('af_amount') || '0';
+
+  /* Format phone */
+  function formatPhone(raw) {
+    if (!raw) return '—';
+    let digits = String(raw).replace(/\D/g, '');
+    if (digits.startsWith('232')) digits = digits.slice(3);
+    if (digits.startsWith('0')) digits = digits.slice(1);
+    const d = digits.padEnd(8, '•');
+    return '+232 ' + d.slice(0, 2) + ' ' + d.slice(2, 5) + ' ' + d.slice(5, 8);
+  }
+
+  /* Format amount */
+  function formatAmount(raw) {
+    const n = parseInt(raw);
+    if (!isFinite(n) || n <= 0) return '—';
+    return 'NLe ' + n.toLocaleString('en-US');
+  }
+
+  document.getElementById('valPhone').textContent  = formatPhone(phone);
+  document.getElementById('valAmount').textContent = formatAmount(amount);
+
+  function tryAgain() {
+    /* Send user back to start so they can top up and retry */
+    window.location.href = '/';
+  }
+</script>
+</body>
+</html>
